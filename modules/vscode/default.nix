@@ -4,7 +4,7 @@
   ...
 }:
 let
-  frcPkgs = inputs.frc-nix.packages.${pkgs.stdenv.hostPlatform.system};
+#  frcPkgs = inputs.frc-nix.packages.${pkgs.stdenv.hostPlatform.system};
   vscMarketplace = pkgs.vscode-utils.extensionsFromVscodeMarketplace [
     {
       name = "google-antigravity";
@@ -85,20 +85,20 @@ let
 
       # wayland
       wayland
-    ]
-    ++ [
+    ];
+#    ++ [
       # frcPkgs.datalogtool
-      frcPkgs.glass
-      frcPkgs.outlineviewer
+#      frcPkgs.glass
+#      frcPkgs.outlineviewer
       # frcPkgs.pathweaver
-      frcPkgs.roborioteamnumbersetter
+#      frcPkgs.roborioteamnumbersetter
       # frcPkgs.robotbuilder
       # frcPkgs.shuffleboard
       # frcPkgs.smartdashboard
-      frcPkgs.sysid
-      frcPkgs.wpilib-utility
-      frcPkgs.wpical
-    ];
+#      frcPkgs.sysid
+#      frcPkgs.wpilib-utility
+#      frcPkgs.wpical
+#    ];
   vscFhs = pkgs.unstable.vscode.fhsWithPackages (ps: with ps; fhsPkgs);
   vscExtensions =
     with pkgs.vscode-extensions;
@@ -142,8 +142,8 @@ let
       streetsidesoftware.code-spell-checker
       anthropic.claude-code
     ]
-    ++ vscMarketplace
-    ++ [ frcPkgs.vscode-wpilib ];
+    ++ vscMarketplace;
+#    ++ [ frcPkgs.vscode-wpilib ];
 
   vscFinal = pkgs.vscode-with-extensions.override {
     vscode = vscFhs;
@@ -152,17 +152,17 @@ let
 
   # webkitSoup = pkgs.webkitgtk_4_1.overrideAttrs # ... already has it
   #   (finalAttrs: previousAttrs: { buildInputs = libsoup_3 });
-  choreoFix = frcPkgs.choreo.overrideAttrs (
-    finalAttrs: previousAttrs: { buildInputs = [ pkgs.webkitgtk_4_1 ]; }
-  );
+#  choreoFix = frcPkgs.choreo.overrideAttrs (
+#    finalAttrs: previousAttrs: { buildInputs = [ pkgs.webkitgtk_4_1 ]; }
+#  );
 in
 {
   environment.systemPackages = [
     vscFinal
-    frcPkgs.advantagescope
+#    frcPkgs.advantagescope
     # choreoFix
-    frcPkgs.elastic-dashboard
-    frcPkgs.pathplanner
+#    frcPkgs.elastic-dashboard
+#    frcPkgs.pathplanner
     pkgs.openjdk17
   ];
 

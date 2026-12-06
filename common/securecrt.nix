@@ -18,16 +18,16 @@
 }:
 
 let
-  packageId = "scrt_ubuntu2464_deb_972";
+  packageId = "scrt_ubuntu2464_deb_974";
 in stdenv.mkDerivation rec {
   pname = "securecrt";
-  version = "9.7.2";
+  version = "9.7.4";
 
   src = fetchurl {
     url = "https://www.vandyke.com/cgi-bin/download_1.php";
     name = "${pname}-${version}.deb";
     curlOptsList = [
-      "-X" "POST" "--data" "pid=scrt_ubuntu2464_deb_972&export_check=accept&country=no&su"
+      "-X" "POST" "--data" "pid=scrt_ubuntu2464_deb_974&export_check=accept&country=no&su"
       #"-H" "User-Agent: Mozilla/5.0"
     ];
     sha256 = "sha256-5DMdYUPRp63+BmFcDXzoEvZIS7U20m9BA1FjD4NULA4=";

@@ -8,10 +8,10 @@
       url = "github:nix-community/home-manager/release-26.05";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    frc-nix = {
-      url = "github:frc4451/frc-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+#    frc-nix = {
+#      url = "github:frc4451/frc-nix";
+#      inputs.nixpkgs.follows = "nixpkgs";
+#    };
 #    frc-nix = {
 #      url = "github:nullcubee/frc-nix/rev-hardware-client";
 #      inputs.nixpkgs.follows = "nixpkgs";

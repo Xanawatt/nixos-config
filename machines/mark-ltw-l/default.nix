@@ -1,7 +1,7 @@
 { config, lib, pkgs, inputs, ... }:
-let
-  sassafras = pkgs.callPackage ../../modules/sassafras/package.nix {};
-in
+#let
+#  sassafras = pkgs.callPackage ../../modules/sassafras/package.nix {};
+#in
 
 
 {
@@ -14,11 +14,11 @@ in
       ../../modules/asdm/default.nix
 #      ../../modules/zen/default.nix
 #      ./modules/waybar/default.nix
-      ../../modules/sassafras/default.nix
+#      ../../modules/sassafras/default.nix
       ../../modules/virtualization/default.nix
       ../../modules/bluetooth-pan-client/default.nix
       ../../modules/dhcp-server/default.nix
-      ../../modules/vertoxr/vertoxr.nix
+#      ../../modules/vertoxr/vertoxr.nix
       ../../modules/purdue-vpn/default.nix
     ];
 
@@ -91,13 +91,13 @@ in
     unzip
 
     # frc
-    inputs.frc-nix.packages.${pkgs.stdenv.hostPlatform.system}.elastic-dashboard
-    inputs.frc-nix.packages.${pkgs.stdenv.hostPlatform.system}.pathplanner
-    inputs.frc-nix.packages.${pkgs.stdenv.hostPlatform.system}.roborioteamnumbersetter
-    inputs.frc-nix.packages.${pkgs.stdenv.hostPlatform.system}.sysid
-    inputs.frc-nix.packages.${pkgs.stdenv.hostPlatform.system}.wpilib-utility
-    inputs.frc-nix.packages.${pkgs.stdenv.hostPlatform.system}.advantagescope
-    inputs.frc-nix.packages.${pkgs.stdenv.hostPlatform.system}.vscode-wpilib
+#    inputs.frc-nix.packages.${pkgs.stdenv.hostPlatform.system}.elastic-dashboard
+#    inputs.frc-nix.packages.${pkgs.stdenv.hostPlatform.system}.pathplanner
+#    inputs.frc-nix.packages.${pkgs.stdenv.hostPlatform.system}.roborioteamnumbersetter
+#    inputs.frc-nix.packages.${pkgs.stdenv.hostPlatform.system}.sysid
+#    inputs.frc-nix.packages.${pkgs.stdenv.hostPlatform.system}.wpilib-utility
+#    inputs.frc-nix.packages.${pkgs.stdenv.hostPlatform.system}.advantagescope
+#    inputs.frc-nix.packages.${pkgs.stdenv.hostPlatform.system}.vscode-wpilib
 
     # WinApps
     inputs.winapps.packages.${pkgs.stdenv.hostPlatform.system}.winapps
@@ -115,7 +115,7 @@ in
     jq
     spotify
     plex-desktop
-    securecrt
+    #securecrt
     file
     onedrive
     openjdk17
@@ -144,7 +144,7 @@ in
     quickshell
 
     # work pkgs
-    sassafras
+    #sassafras
     
     nautilus
 
@@ -253,10 +253,10 @@ in
   boot.binfmt.emulatedSystems = [ "aarch64-linux" ];  
 
   # work
-  services.sassafras.enable = true;
+#  services.sassafras.enable = true;
 
-  vertoxr.user = "schne112";
-  vertoxr.enable = true;
+  #vertoxr.user = "schne112";
+  #vertoxr.enable = true;
   #vertoxr.glassesVendorIds = [ "xxxx" ];
 
   programs.htop = {

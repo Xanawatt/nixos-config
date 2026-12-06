@@ -13,7 +13,7 @@
 
   (
     final: prev: {
-      securecrt = prev.callPackage ../common/securecrt.nix { };
+#      securecrt = prev.callPackage ../common/securecrt.nix { };
     }
   )
 ]
