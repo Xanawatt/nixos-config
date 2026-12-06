@@ -171,6 +171,8 @@ in
 
     eduvpn-client
     tcpdump
+    btop
+    bottom
   ];
 
   # playerctl keep track of which audio source played last
@@ -178,6 +180,13 @@ in
 
   virtualisation.docker = {
     enable = true;
+    daemon.settings = {
+      # 198.18/15 is reserved for benchmarking, so it won't clash with LAN or VPN routes
+      bip = "198.18.0.1/24";
+      default-address-pools = [
+        { base = "198.18.128.0/17"; size = 24; }
+      ];
+    };
   };
 
   fonts.packages = with pkgs; [
@@ -250,7 +259,14 @@ in
   vertoxr.enable = true;
   #vertoxr.glassesVendorIds = [ "xxxx" ];
 
-  
+  programs.htop = {
+    enable = true;
+    settings = {
+      show_program_path = 0;
+      shadow_distribution_path_prefix = 1;
+      highlight_base_name = 1;   # bold the actual executable name
+    };
+  };  
 
   nix = {
     settings = {
