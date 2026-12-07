@@ -105,6 +105,23 @@
         ];
       };
 
+      mark-dt-l = nixpkgs.lib.nixosSystem {
+        system = "x86_64-linux";
+        specialArgs = {
+          overlays = import ./overlays { inherit inputs; };
+          inherit self inputs;
+        };
+        modules = [
+          ({ pkgs, ... }: {
+            # Mark securecrt and unstable available
+            nixpkgs.overlays = import ./overlays { inherit inputs; };
+          })
+          agenix.nixosModules.default
+          ./machines/mark-dt-l
+          #home-manager.nixos
+        ];
+      };
+
       # Other hosts here
     };
     templates = import ./dev-shells;
