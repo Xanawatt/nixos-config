@@ -24,14 +24,9 @@ in stdenv.mkDerivation rec {
   version = "9.7.4";
 
   src = fetchurl {
-    url = "https://www.vandyke.com/cgi-bin/download_1.php";
+    url = "https://www.vandyke.com/cgi-bin/download_1.php?pid=${packageId}&export_check=accept&country=no";
     name = "${pname}-${version}.deb";
-    curlOptsList = [
-      "-X" "POST" "--data" "pid=scrt_ubuntu2464_deb_974&export_check=accept&country=no&su"
-      #"-H" "User-Agent: Mozilla/5.0"
-    ];
-    sha256 = "sha256-5DMdYUPRp63+BmFcDXzoEvZIS7U20m9BA1FjD4NULA4=";
-    #sha256-4lW891pmVMFdJVKiZjXE169rioCLrOgGoZutquOncSo=";
+    hash = "sha256-4/QnSPBszKFJHNq+YN9PIBinIOFc0OKb1MfCjJ4uqRU=";
   };
 
   unpackCmd = "dpkg -x $curSrc source";

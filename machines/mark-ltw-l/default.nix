@@ -115,7 +115,7 @@
     jq
     spotify
     plex-desktop
-    #securecrt
+    securecrt
     file
     onedrive
     openjdk17
