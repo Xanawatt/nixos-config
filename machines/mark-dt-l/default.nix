@@ -10,6 +10,7 @@
       ./hardware-configuration.nix
       ../../modules/vscode/default.nix
       ../../modules/gaming
+      ../../modules/net-tools
     ];
 
   # Use the systemd-boot EFI boot loader.
@@ -42,6 +43,12 @@
     ];
   };
 
+  my.netTools = {
+    enable = true;
+    gui = true;
+    users = [ "xanawatt" ];
+  };
+
   # List packages installed in system profile.
   # You can use https://search.nixos.org/ to find more packages (and options).
   environment.systemPackages = with pkgs; [
@@ -66,6 +73,13 @@
     (pkgs.btop.override { cudaSupport = true; })   # NVIDIA
 
     discord
+
+    grim
+    slurp
+    wl-clipboard
+    swappy
+
+    securecrt
   ];
 
   fonts.packages = with pkgs; [
@@ -89,6 +103,17 @@
 
 
   nixpkgs.config.allowUnfree = true;
+
+  nix = {
+    settings = {
+      auto-optimise-store = true;
+      experimental-features = [ "nix-command" "flakes" ];
+      extra-substituters = [ "https://nixos-raspberrypi.cachix.org" ];
+      extra-trusted-public-keys = [
+        "nixos-raspberrypi.cachix.org-1:4iMO9LXa8BqhU+Rpg6LQKiGa2lsNh/j2oiYLNOQ5sPI="
+      ];
+    };
+  };
 
   system.stateVersion = "26.11"; # Did you read the comment?
 }
