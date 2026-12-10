@@ -80,6 +80,8 @@
     swappy
 
     securecrt
+
+    spotify
   ];
 
   fonts.packages = with pkgs; [
