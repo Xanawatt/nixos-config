@@ -11,6 +11,7 @@
       ../../modules/vscode/default.nix
       ../../modules/gaming
       ../../modules/net-tools
+      ../../modules/aim
     ];
 
   # Use the systemd-boot EFI boot loader.
@@ -48,6 +49,8 @@
     gui = true;
     users = [ "xanawatt" ];
   };
+
+  my.aim.enable = true;  # also enables my.wine
 
   # List packages installed in system profile.
   # You can use https://search.nixos.org/ to find more packages (and options).
