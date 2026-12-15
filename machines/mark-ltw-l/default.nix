@@ -173,6 +173,8 @@
     tcpdump
     btop
     bottom
+
+    ipmitool
   ];
 
   # playerctl keep track of which audio source played last
