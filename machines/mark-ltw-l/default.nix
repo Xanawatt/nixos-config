@@ -20,6 +20,7 @@
       ../../modules/dhcp-server/default.nix
 #      ../../modules/vertoxr/vertoxr.nix
       ../../modules/purdue-vpn/default.nix
+      ../../modules/net-tools
     ];
 
   # Use the systemd-boot EFI boot loader.
@@ -119,18 +120,13 @@
     file
     onedrive
     openjdk17
-    mtr
-    iperf3
     htop
-    iftop
     gns3-gui
 
     lazygit
     wireguard-tools
     inputs.agenix.packages.${pkgs.stdenv.hostPlatform.system}.default
     step-cli
-    dig
-    fping
     drawio
     sublime4
     obsidian
@@ -138,10 +134,10 @@
     python314
     google-chrome
     inputs.parsecgaming.packages.x86_64-linux.parsecgaming
-    net-tools
     bluez
     bluez-tools
     quickshell
+    adwaita-icon-theme
 
     # work pkgs
     #sassafras
@@ -153,14 +149,11 @@
     openconnect
     screen
     putty
-    wireshark
     gh
     ripgrep
     zoom-us
     mpv
     cifs-utils
-    net-snmp
-    inetutils
     clatd
 
     libreoffice
@@ -170,7 +163,6 @@
     playerctl
 
     eduvpn-client
-    tcpdump
     btop
     bottom
 
@@ -268,6 +260,12 @@
       shadow_distribution_path_prefix = 1;
       highlight_base_name = 1;   # bold the actual executable name
     };
+  };
+
+  my.netTools = {
+    enable = true;
+    gui = true;
+    users = [ "schne112" ];
   };  
 
   nix = {

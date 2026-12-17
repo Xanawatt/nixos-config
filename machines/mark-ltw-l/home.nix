@@ -37,7 +37,7 @@ in
     enable = true;
     automount = true;
     notify = true;
-    tray = "auto";
+    tray = "never";
   };
   home.packages = with pkgs; [
 #    vscode
