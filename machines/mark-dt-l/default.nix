@@ -85,6 +85,7 @@
     securecrt
 
     spotify
+    plex-desktop
   ];
 
   fonts.packages = with pkgs; [

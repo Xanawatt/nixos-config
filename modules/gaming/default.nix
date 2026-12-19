@@ -4,5 +4,6 @@
   imports = [
     ./steam
     ./lutris
+    ./heroic
   ];
 }
