@@ -66,6 +66,7 @@
     kitty
     rofi
     quickshell
+    pavucontrol
 
     slack
     
@@ -85,7 +86,9 @@
     securecrt
 
     spotify
-    plex-desktop
+    # Native Wayland renders a blank, offset window on Hyprland + NVIDIA; force XWayland.
+    # (The package's launcher unsets QT_QPA_PLATFORM, so it must go through extraEnv.)
+    (pkgs.plex-desktop.override { extraEnv.QT_QPA_PLATFORM = "xcb"; })
   ];
 
   fonts.packages = with pkgs; [
