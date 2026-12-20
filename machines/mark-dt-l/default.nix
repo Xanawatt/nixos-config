@@ -8,6 +8,7 @@
   imports =
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
+      ./drives.nix
       ../../modules/vscode/default.nix
       ../../modules/gaming
       ../../modules/net-tools
