@@ -5,5 +5,6 @@
     ./steam
     ./lutris
     ./heroic
+    ./osu
   ];
 }

@@ -13,6 +13,8 @@
       ../../modules/gaming
       ../../modules/net-tools
       ../../modules/aim
+      ../../modules/thunar
+      ../../modules/sublime
     ];
 
   # Use the systemd-boot EFI boot loader.
@@ -52,6 +54,8 @@
   };
 
   my.aim.enable = true;  # also enables my.wine
+  my.thunar.enable = true;
+  my.sublime.enable = true;
 
   # List packages installed in system profile.
   # You can use https://search.nixos.org/ to find more packages (and options).
