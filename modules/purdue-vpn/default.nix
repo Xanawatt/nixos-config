@@ -7,6 +7,8 @@ let
     purdue-itis = "webvpn.purdue.edu/vrf-itis";
     purdue-zone = "zonevpn.itap.purdue.edu/admn";
     pnw-nimm = "zonevpn.pnw.edu/nimm";
+    pfw = "webvpn.pfw.edu";
+    pnw = "webvpn.pnw.edu";
   };
 
   # openconnect runs as root under sudo, so it can't start the user's browser
