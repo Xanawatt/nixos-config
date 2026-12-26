@@ -21,6 +21,7 @@
 #      ../../modules/vertoxr/vertoxr.nix
       ../../modules/purdue-vpn/default.nix
       ../../modules/net-tools
+      ../../modules/thunar
     ];
 
   # Use the systemd-boot EFI boot loader.
