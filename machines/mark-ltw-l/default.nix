@@ -35,20 +35,6 @@
   # Set your time zone.
   time.timeZone = "America/Indiana/Indianapolis";
 
-  # Enable the X11 windowing system.
-  # services.xserver.enable = true;
-
-  # Enable sound.
-  # services.pulseaudio.enable = true;
-  # OR
-  # services.pipewire = {
-  #   enable = true;
-  #   pulse.enable = true;
-  # };
-
-  # Enable touchpad support (enabled default in most desktopManager).
-  # services.libinput.enable = true;
-
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users.schne112 = {
     isNormalUser = true;
@@ -87,9 +73,9 @@
     unstable.hyprland
     hyprpaper
     unstable.hyprlock
-    foot
-    kitty
-    waybar
+#    foot
+#    kitty
+#    waybar
     rofi
     unzip
 
@@ -111,7 +97,7 @@
     grim
 #    wayrecorder
     slurp
-    wl-clipboard
+#    wl-clipboard
     swappy
 
     slack
@@ -135,16 +121,11 @@
     teams-for-linux
     python314
     google-chrome
-    inputs.parsecgaming.packages.x86_64-linux.parsecgaming
     bluez
     bluez-tools
     quickshell
     adwaita-icon-theme
 
-    # work pkgs
-    #sassafras
-    
-    nautilus
 
     bottles
     rpi-imager
@@ -247,13 +228,6 @@
 
   # for raspberry pi building
   boot.binfmt.emulatedSystems = [ "aarch64-linux" ];  
-
-  # work
-#  services.sassafras.enable = true;
-
-  #vertoxr.user = "schne112";
-  #vertoxr.enable = true;
-  #vertoxr.glassesVendorIds = [ "xxxx" ];
 
   programs.htop = {
     enable = true;
