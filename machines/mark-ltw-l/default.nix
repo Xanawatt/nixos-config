@@ -22,6 +22,7 @@
       ../../modules/purdue-vpn/default.nix
       ../../modules/net-tools
       ../../modules/thunar
+      ../../modules/sunshine
     ];
 
   # Use the systemd-boot EFI boot loader.
@@ -262,6 +263,8 @@
       highlight_base_name = 1;   # bold the actual executable name
     };
   };
+
+  my.sunshine = { enable = true; user = "schne112"; firewallInterfaces = [ "wlp0s20f3" ]; };
 
   my.netTools = {
     enable = true;
