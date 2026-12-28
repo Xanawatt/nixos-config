@@ -14,7 +14,7 @@ in
 {
   imports = [
     ../../modules/git/default.nix
-    ../../modules/waybar/default.nix
+#    ../../modules/waybar/default.nix
 #    ./modules/vscode/default.nix
   ];
 
