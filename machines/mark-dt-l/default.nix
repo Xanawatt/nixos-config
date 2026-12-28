@@ -9,6 +9,7 @@
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
       ./drives.nix
+      ./hibernate.nix
       ../../modules/vscode/default.nix
       ../../modules/gaming
       ../../modules/net-tools
@@ -94,6 +95,8 @@
     # Native Wayland renders a blank, offset window on Hyprland + NVIDIA; force XWayland.
     # (The package's launcher unsets QT_QPA_PLATFORM, so it must go through extraEnv.)
     (pkgs.plex-desktop.override { extraEnv.QT_QPA_PLATFORM = "xcb"; })
+
+    step-cli
   ];
 
   fonts.packages = with pkgs; [
