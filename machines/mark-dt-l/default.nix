@@ -118,6 +118,10 @@
     package = config.boot.kernelPackages.nvidiaPackages.legacy_580;
   };
 
+  # GPU fan curve control (works on Wayland, unlike nvidia-settings).
+  # Settings left empty so the curve can be set and saved from the LACT GUI.
+  services.lact.enable = true;
+
 
   nixpkgs.config.allowUnfree = true;
 
